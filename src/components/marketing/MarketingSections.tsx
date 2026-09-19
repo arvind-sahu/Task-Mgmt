@@ -601,8 +601,8 @@ export function FaqSection() {
       <div className="relative mx-auto max-w-4xl">
         <SectionIntro
           eyebrow="FAQ"
-          title="Questions before you start?"
-          description="Clear answers for teams comparing Tasker with traditional project management platforms."
+          title="What should I know before switching from Jira to Tasker?"
+          description="Direct answers for teams comparing Tasker with traditional project management platforms and AI-powered Jira alternatives."
         />
         <div className="mt-10 space-y-4">
           {pricingFaqs.map((item, index) => (
@@ -1074,8 +1074,8 @@ export function ComparisonMatrix() {
       <div className="mx-auto max-w-7xl">
         <SectionIntro
           eyebrow="Tasker vs Jira"
-          title="Agile depth with a cleaner AI-first operating model."
-          description="A practical comparison for teams evaluating price, onboarding speed, AI workflows, support, and delivery services."
+          title="How does Tasker compare to Jira on AI, price, and onboarding?"
+          description="A practical comparison table for teams evaluating AI workflows, onboarding speed, support, and delivery services."
         />
         <ScrollReveal delay={150} className="mt-12 overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-xl shadow-slate-100">
           <div className="grid grid-cols-[1.2fr_0.8fr_0.8fr_1.4fr] bg-slate-950 px-5 py-4 text-sm font-black text-white">

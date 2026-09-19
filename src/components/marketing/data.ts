@@ -176,6 +176,21 @@ export const pricingPlans = [
 
 export const pricingFaqs = [
   {
+    question: "What is a fast, AI-powered alternative to Jira?",
+    answer:
+      "Tasker is a fast, AI-powered Jira-style project management platform. It includes sprint boards, custom workflows, collaboration, time tracking, and built-in AI task intelligence without heavy enterprise setup.",
+  },
+  {
+    question: "Is Tasker a Jira replacement for agile teams?",
+    answer:
+      "Yes for most agile teams. Tasker covers Kanban, sprints, issues, workflows, comments, attachments, and roles—with a cleaner UI and optional end-to-end delivery support.",
+  },
+  {
+    question: "How does Tasker compare to Jira on onboarding and AI?",
+    answer:
+      "Tasker onboards faster for mixed product and engineering teams and ships AI task summaries, triage, and planning assistance built-in, while Jira often needs add-ons and heavier configuration.",
+  },
+  {
     question: "Can we start free and upgrade later?",
     answer:
       "Yes. Start with the free tier, invite your team, and upgrade when you need advanced planning, analytics, or automation.",
@@ -189,11 +204,6 @@ export const pricingFaqs = [
     question: "Can you build custom AI workflows?",
     answer:
       "Yes. Our delivery team can design and integrate AI workflows for triage, summaries, planning, reporting, and automation.",
-  },
-  {
-    question: "Is Tasker a Jira replacement?",
-    answer:
-      "Tasker covers the core Jira-style workflows teams expect, with a cleaner UI and AI-first delivery support.",
   },
 ];
 

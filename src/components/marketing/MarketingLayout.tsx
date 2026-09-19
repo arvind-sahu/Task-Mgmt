@@ -16,6 +16,8 @@ interface MarketingLayoutProps {
   description: string;
   children: ReactNode;
   enableTimeTheme?: boolean;
+  canonicalPath?: string;
+  faqs?: { question: string; answer: string }[];
 }
 
 const footerSections = [
@@ -63,17 +65,29 @@ export function MarketingLayout({
   description,
   children,
   enableTimeTheme = false,
+  canonicalPath = "/",
+  faqs,
 }: MarketingLayoutProps) {
   if (enableTimeTheme) {
     return (
-      <TimeThemedMarketingLayout title={title} description={description}>
+      <TimeThemedMarketingLayout
+        title={title}
+        description={description}
+        canonicalPath={canonicalPath}
+        faqs={faqs}
+      >
         {children}
       </TimeThemedMarketingLayout>
     );
   }
 
   return (
-    <MarketingLayoutShell title={title} description={description}>
+    <MarketingLayoutShell
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      faqs={faqs}
+    >
       {children}
     </MarketingLayoutShell>
   );
@@ -83,6 +97,8 @@ function TimeThemedMarketingLayout({
   title,
   description,
   children,
+  canonicalPath = "/",
+  faqs,
 }: Omit<MarketingLayoutProps, "enableTimeTheme">) {
   const { theme } = useHomeTimeTheme();
 
@@ -91,6 +107,8 @@ function TimeThemedMarketingLayout({
       title={title}
       description={description}
       timeTheme={theme}
+      canonicalPath={canonicalPath}
+      faqs={faqs}
     >
       {children}
       <HomeTimeThemeControl />
@@ -98,11 +116,15 @@ function TimeThemedMarketingLayout({
   );
 }
 
+const SITE_URL = "https://d3011kpjkcpcxd.cloudfront.net";
+
 function MarketingLayoutShell({
   title,
   description,
   children,
   timeTheme,
+  canonicalPath = "/",
+  faqs,
 }: Omit<MarketingLayoutProps, "enableTimeTheme"> & {
   timeTheme?: HomeTimeThemeSlot;
 }) {
@@ -110,19 +132,96 @@ function MarketingLayoutShell({
   const appHref = session ? "/dashboard" : "/auth/signin";
   const progressRef = useRef<HTMLDivElement>(null);
   const timeThemed = Boolean(timeTheme);
+  const canonical = `${SITE_URL}${canonicalPath === "/" ? "/" : canonicalPath}`;
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Tasker",
-    applicationCategory: "ProjectManagementApplication",
-    operatingSystem: "Web",
-    description,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "Tasker",
+        url: SITE_URL,
+        description:
+          "Tasker is a fast, AI-powered Jira-style project management platform with sprint planning, workflows, collaboration, and delivery services.",
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "Tasker",
+        url: SITE_URL,
+        logo: `${SITE_URL}/favicon.ico`,
+        founder: {
+          "@type": "Person",
+          name: "Arvind Kumar Sahu",
+          url: "https://arvind-sahu.github.io/",
+          sameAs: [
+            "https://arvind-sahu.github.io/",
+            "https://github.com/arvind-sahu",
+            "https://www.linkedin.com/in/gopherarvind/",
+          ],
+        },
+        sameAs: [
+          "https://github.com/arvind-sahu/Task-Mgmt",
+          "https://arvind-sahu.github.io/",
+        ],
+      },
+      {
+        "@type": ["SoftwareApplication", "Product"],
+        "@id": `${SITE_URL}/#product`,
+        name: "Tasker",
+        alternateName: ["Task-Mgmt", "Tasker AI Project Management"],
+        applicationCategory: "ProjectManagementApplication",
+        applicationSubCategory: "Jira Alternative",
+        operatingSystem: "Web",
+        url: SITE_URL,
+        description,
+        image: "https://arvind-sahu.github.io/tasker-laptop.png",
+        brand: { "@id": `${SITE_URL}/#organization` },
+        creator: {
+          "@type": "Person",
+          name: "Arvind Kumar Sahu",
+          url: "https://arvind-sahu.github.io/",
+        },
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: `${SITE_URL}/pricing`,
+        },
+        featureList: [
+          "Kanban board",
+          "Sprint planning",
+          "Custom workflows",
+          "AI task intelligence",
+          "Comments and mentions",
+          "Time tracking",
+          "Company workspaces",
+        ],
+        isRelatedTo: {
+          "@type": "SoftwareApplication",
+          name: "Jira",
+        },
+      },
+      ...(faqs && faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${canonical}#faq`,
+              mainEntity: faqs.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: item.answer,
+                },
+              })),
+            },
+          ]
+        : []),
+    ],
   };
 
   useEffect(() => {
@@ -139,10 +238,16 @@ function MarketingLayoutShell({
       <Head>
         <title>{title}</title>
         <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:site_name" content="Tasker" />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <link rel="alternate" type="text/plain" href={`${SITE_URL}/llms.txt`} title="llms.txt" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

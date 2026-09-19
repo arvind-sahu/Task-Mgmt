@@ -1,8 +1,10 @@
 import { MarketingLayout } from "~/components/marketing/MarketingLayout";
 import { HomeTimeThemeProvider } from "~/contexts/homeTimeTheme";
+import { pricingFaqs } from "~/components/marketing/data";
 import {
   CaseStudies,
   FeatureGrid,
+  FaqSection,
   HomeHero,
   InteractiveDemo,
   LeadCaptureForms,
@@ -20,8 +22,10 @@ export default function Home() {
     <HomeTimeThemeProvider>
       <MarketingLayout
         enableTimeTheme
-        title="Tasker · AI Project Management and Jira Alternative"
-        description="Tasker is a Jira-style project management platform with AI task intelligence, sprint planning, analytics, collaboration, and end-to-end full-stack delivery services."
+        canonicalPath="/"
+        faqs={pricingFaqs}
+        title="Tasker · Fast AI Project Management and Jira Alternative"
+        description="Tasker is a fast, AI-powered Jira-style project management platform with sprint planning, workflows, collaboration, analytics, and end-to-end delivery services."
       >
         <HomeHero timeThemed />
       <FeatureGrid />
@@ -33,6 +37,8 @@ export default function Home() {
       <TrustSecuritySection />
       <SectionDivider />
       <PricingSection />
+      <SectionDivider />
+      <FaqSection />
       <SectionDivider />
       <SolutionsSection />
       <SectionDivider />
