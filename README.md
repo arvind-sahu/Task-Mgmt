@@ -114,7 +114,7 @@ can be added later without a migration).
 
 ### 1. Prerequisites
 
-- Node.js 20+
+- Node.js 24 (see `.nvmrc`; run `nvm use`)
 - Docker (for the bundled local Postgres) **or** a Supabase project
 
 ### 2. Install
