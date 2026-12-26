@@ -24,7 +24,7 @@
 # ---------------------------------------------------------------------------
 
 # 1. ---------- deps -----------------------------------------------------
-FROM node:20-alpine AS deps
+FROM node:24-alpine AS deps
 RUN apk add --no-cache libc6-compat openssl
 WORKDIR /app
 
@@ -38,7 +38,7 @@ RUN npm ci --ignore-scripts
 
 
 # 2. ---------- builder --------------------------------------------------
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 RUN apk add --no-cache libc6-compat openssl
 WORKDIR /app
 
@@ -59,7 +59,7 @@ RUN npx prisma generate \
 
 
 # 3. ---------- runner ---------------------------------------------------
-FROM node:20-alpine AS runner
+FROM node:24-alpine AS runner
 # `openssl` is required by the Prisma query engine at runtime. `libc6-compat`
 # helps Node's posix shims on alpine.
 RUN apk add --no-cache libc6-compat openssl

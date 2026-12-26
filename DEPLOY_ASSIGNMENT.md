@@ -2,7 +2,7 @@
 
 Your app deploys to **AWS** (Lambda + CloudFront) via **SST**, with **Supabase** as the database.
 
-**Do not deploy from Windows CMD/Git Bash** — OpenNext fails on Windows. Use **GitHub Actions** (steps below) or **WSL** with Node 20.
+**Do not deploy from Windows CMD/Git Bash** — OpenNext fails on Windows. Use **GitHub Actions** (steps below) or **WSL** with Node 24.
 
 ---
 
@@ -106,7 +106,7 @@ Submit the CloudFront URL. Evaluators should:
 A partial SST stack may exist. After fixing secrets, either:
 
 - Deploy via GitHub Actions (recommended), or
-- Remove and retry: `npm run sst:deploy:prod` from **WSL** with Node 20 only
+- Remove and retry: `npm run sst:deploy:prod` from **WSL** with Node 24 only
 
 ```bash
 npx sst remove --stage prod   # only if you need a clean slate
