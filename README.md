@@ -39,6 +39,7 @@ TypeScript + Tailwind + tRPC + NextAuth + Prisma) with a **PostgreSQL
 | ORM          | [Prisma](https://prisma.io)                                           |
 | Database     | PostgreSQL — [Supabase](https://supabase.com) in production           |
 | Deployment   | [SST v3 (ion)](https://sst.dev) → AWS (Lambda + CloudFront)           |
+| Runtime      | Node.js 24 for local dev, CI and Docker · server Lambda on `nodejs22.x` |
 | Testing      | [Vitest](https://vitest.dev)                                          |
 | Bootstrapped | `npm create t3-app@7.37.0`                                            |
 
