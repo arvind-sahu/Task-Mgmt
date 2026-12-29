@@ -101,13 +101,13 @@ export default $config({
     // The Next.js component handles bundling, image optimization, and
     // CloudFront distribution. Env vars are forwarded to the Lambda.
     new sst.aws.Nextjs("Web", {
-      // Run the server Lambda on Node 24, matching `engines`, `.nvmrc`, CI and
-      // the Dockerfile. SST 3.19 passes this string straight to Lambda but its
-      // types stop at nodejs22.x, hence the cast. SST's helper functions
-      // (image optimizer, revalidator, warmer) stay on SST's built-in runtime
-      // until the SST 4 upgrade.
+      // Run the server Lambda on Node 22, the newest runtime SST 3.19 and its
+      // bundled AWS provider accept (nodejs24.x failed the prod deploy). Build,
+      // CI and the Dockerfile are on Node 24. SST's helper functions (image
+      // optimizer, revalidator, warmer) stay on SST's built-in runtime. Move
+      // everything to nodejs24.x with the SST 4 upgrade.
       server: {
-        runtime: "nodejs24.x" as "nodejs22.x",
+        runtime: "nodejs22.x",
       },
       environment: {
         DATABASE_URL: process.env.DATABASE_URL!,
