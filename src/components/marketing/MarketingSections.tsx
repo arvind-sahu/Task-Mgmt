@@ -392,7 +392,7 @@ export function SocialProof() {
               delay={scrollRevealStagger(index)}
               className="ht-quote-card rounded-3xl border p-6 shadow-sm"
             >
-              <p className="text-sm leading-7 ht-panel-muted-text">"{testimonial.quote}"</p>
+              <p className="text-sm leading-7 ht-panel-muted-text">&ldquo;{testimonial.quote}&rdquo;</p>
               <footer className="mt-5">
                 <p className="ht-quote-name font-black">{testimonial.name}</p>
                 <p className="text-sm ht-panel-muted-text">{testimonial.role}</p>

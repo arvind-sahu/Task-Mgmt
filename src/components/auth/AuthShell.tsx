@@ -90,8 +90,8 @@ export function AuthShell({
               <blockquote
                 className={`${compact ? "mt-5 text-lg leading-7" : "mt-8 text-xl leading-8"} font-black`}
               >
-                "Tasker keeps our delivery work organized without slowing the
-                team down."
+                &ldquo;Tasker keeps our delivery work organized without slowing the
+                team down.&rdquo;
               </blockquote>
               <p
                 className={`${compact ? "mt-3" : "mt-4"} text-sm leading-6 text-slate-300`}
