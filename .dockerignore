@@ -1,0 +1,13 @@
+# Keep the Docker build context small and free of local artifacts
+node_modules
+.next
+.sst
+.git
+.github
+coverage
+tsconfig.tsbuildinfo
+docs
+*.md
+.env
+.env.*
+!.env.example
